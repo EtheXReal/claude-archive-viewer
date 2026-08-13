@@ -1,0 +1,189 @@
+[
+  {
+    "uuid": "demo-0001-sourdough",
+    "name": "Sourdough starter troubleshooting",
+    "summary": "",
+    "created_at": "2026-07-18T09:12:00Z",
+    "updated_at": "2026-07-18T09:20:00Z",
+    "account": {
+      "uuid": "demo"
+    },
+    "chat_messages": [
+      {
+        "uuid": "m1",
+        "text": "My sourdough starter is 5 days old and smells like nail polish remover. Did I kill it?",
+        "content": [
+          {
+            "type": "text",
+            "text": "My sourdough starter is 5 days old and smells like nail polish remover. Did I kill it?"
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-07-18T09:12:00Z",
+        "updated_at": "2026-07-18T09:12:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      },
+      {
+        "uuid": "m2",
+        "text": "Good news: almost certainly not. That acetone smell is a classic sign of a **hungry** starter, not a dead one.\n\nWhen a starter runs out of food, it produces acetic acid and a thin gray liquid on top (called *hooch*). At day 5 with daily feedings it's very common.\n\n**What to do:**\n\n1. Discard all but 50g\n2. Feed 50g flour + 50g water (1:1:1)\n3. Switch to twice-daily feedings for 2-3 days\n4. Keep it at 21-24°C — too warm makes it eat faster and get hungry sooner\n\nIf it doubles within 4-8 hours after a feeding for two consecutive days, it's ready to bake with.",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The user is a beginner baker worried about acetone smell on day 5. This is hooch/hunger, very common. Reassure first, then give concrete feeding steps. Mention temperature because it often explains fast consumption."
+          },
+          {
+            "type": "text",
+            "text": "Good news: almost certainly not. That acetone smell is a classic sign of a **hungry** starter, not a dead one.\n\nWhen a starter runs out of food, it produces acetic acid and a thin gray liquid on top (called *hooch*). At day 5 with daily feedings it's very common.\n\n**What to do:**\n\n1. Discard all but 50g\n2. Feed 50g flour + 50g water (1:1:1)\n3. Switch to twice-daily feedings for 2-3 days\n4. Keep it at 21-24°C — too warm makes it eat faster and get hungry sooner\n\nIf it doubles within 4-8 hours after a feeding for two consecutive days, it's ready to bake with."
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-07-18T09:13:00Z",
+        "updated_at": "2026-07-18T09:13:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      },
+      {
+        "uuid": "m3",
+        "text": "It doubled overnight after the second feeding! Baking this weekend.",
+        "content": [
+          {
+            "type": "text",
+            "text": "It doubled overnight after the second feeding! Baking this weekend."
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-07-18T09:19:00Z",
+        "updated_at": "2026-07-18T09:19:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      },
+      {
+        "uuid": "m4",
+        "text": "Nice — that's a healthy starter. 🍞\n\nFor a first loaf, keep it simple:\n\n| Ingredient | Amount | Baker's % |\n|---|---|---|\n| Bread flour | 500g | 100% |\n| Water | 350g | 70% |\n| Starter | 100g | 20% |\n| Salt | 10g | 2% |\n\nBulk ferment ~4h at room temp with 3-4 sets of folds, shape, cold-proof overnight, bake at 230°C in a covered Dutch oven for 20 min, then uncovered 20-25 min. Good luck!",
+        "content": [
+          {
+            "type": "text",
+            "text": "Nice — that's a healthy starter. 🍞\n\nFor a first loaf, keep it simple:\n\n| Ingredient | Amount | Baker's % |\n|---|---|---|\n| Bread flour | 500g | 100% |\n| Water | 350g | 70% |\n| Starter | 100g | 20% |\n| Salt | 10g | 2% |\n\nBulk ferment ~4h at room temp with 3-4 sets of folds, shape, cold-proof overnight, bake at 230°C in a covered Dutch oven for 20 min, then uncovered 20-25 min. Good luck!"
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-07-18T09:20:00Z",
+        "updated_at": "2026-07-18T09:20:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      }
+    ]
+  },
+  {
+    "uuid": "demo-0002-python-dedup",
+    "name": "Python: dedupe list of dicts by key",
+    "summary": "",
+    "created_at": "2026-07-25T14:02:00Z",
+    "updated_at": "2026-07-25T14:08:00Z",
+    "account": {
+      "uuid": "demo"
+    },
+    "chat_messages": [
+      {
+        "uuid": "m1",
+        "text": "How do I dedupe a list of dicts by a `user_id` key, keeping the LAST occurrence?",
+        "content": [
+          {
+            "type": "text",
+            "text": "How do I dedupe a list of dicts by a `user_id` key, keeping the LAST occurrence?"
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-07-25T14:02:00Z",
+        "updated_at": "2026-07-25T14:02:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      },
+      {
+        "uuid": "m2",
+        "text": "The trick is to build a dict keyed by `user_id` — later entries overwrite earlier ones:\n\n```python\nrecords = [\n    {\"user_id\": 1, \"name\": \"Ada\"},\n    {\"user_id\": 2, \"name\": \"Grace\"},\n    {\"user_id\": 1, \"name\": \"Ada Lovelace\"},  # wins\n]\n\nunique = list({r[\"user_id\"]: r for r in records}.values())\nprint(unique)\n```\n\nOutput:\n\n```\n[{'user_id': 1, 'name': 'Ada Lovelace'}, {'user_id': 2, 'name': 'Grace'}]\n```\n\nThis runs in O(n) and preserves first-seen *order* of the keys while keeping the last *value*. If you need the original order of last occurrences, iterate in reverse with a `seen` set instead.",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Keeping the LAST occurrence — a dict comprehension keyed by user_id does exactly this since later writes overwrite. Order note: dict keeps insertion order of first key occurrence, worth mentioning."
+          },
+          {
+            "type": "tool_use",
+            "name": "python_repl",
+            "input": {
+              "code": "records = [{\"user_id\": 1, \"name\": \"Ada\"}, {\"user_id\": 2, \"name\": \"Grace\"}, {\"user_id\": 1, \"name\": \"Ada Lovelace\"}]\nprint(list({r[\"user_id\"]: r for r in records}.values()))"
+            }
+          },
+          {
+            "type": "tool_result",
+            "content": "[{'user_id': 1, 'name': 'Ada Lovelace'}, {'user_id': 2, 'name': 'Grace'}]"
+          },
+          {
+            "type": "text",
+            "text": "The trick is to build a dict keyed by `user_id` — later entries overwrite earlier ones:\n\n```python\nrecords = [\n    {\"user_id\": 1, \"name\": \"Ada\"},\n    {\"user_id\": 2, \"name\": \"Grace\"},\n    {\"user_id\": 1, \"name\": \"Ada Lovelace\"},  # wins\n]\n\nunique = list({r[\"user_id\"]: r for r in records}.values())\nprint(unique)\n```\n\nOutput:\n\n```\n[{'user_id': 1, 'name': 'Ada Lovelace'}, {'user_id': 2, 'name': 'Grace'}]\n```\n\nThis runs in O(n) and preserves first-seen *order* of the keys while keeping the last *value*. If you need the original order of last occurrences, iterate in reverse with a `seen` set instead."
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-07-25T14:04:00Z",
+        "updated_at": "2026-07-25T14:04:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      }
+    ]
+  },
+  {
+    "uuid": "demo-0003-tokyo-weekend",
+    "name": "东京周末两日游规划",
+    "summary": "",
+    "created_at": "2026-08-01T11:30:00Z",
+    "updated_at": "2026-08-01T11:45:00Z",
+    "account": {
+      "uuid": "demo"
+    },
+    "chat_messages": [
+      {
+        "uuid": "m1",
+        "text": "帮我规划一个东京周末两日游，第一次去，喜欢美食和摄影，不想太赶。",
+        "content": [
+          {
+            "type": "text",
+            "text": "帮我规划一个东京周末两日游，第一次去，喜欢美食和摄影，不想太赶。"
+          }
+        ],
+        "sender": "human",
+        "created_at": "2026-08-01T11:30:00Z",
+        "updated_at": "2026-08-01T11:30:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      },
+      {
+        "uuid": "m2",
+        "text": "以\"美食+摄影+不赶\"为原则，每天只排一个主区域：\n\n**Day 1：浅草 + 东京晴空塔**\n\n- 上午：浅草寺雷门（8点前到人少，适合拍照）\n- 中午：浅草吃天妇罗或鳗鱼饭\n- 下午：合羽桥道具街逛逛（厨具控天堂）\n- 傍晚：晴空塔看日落和夜景\n\n**Day 2：筑地 + 银座 + 皇居**\n\n- 早上：筑地场外市场早午餐（玉子烧、海鲜丼）\n- 下午：银座散步 → 皇居东御苑\n- 傍晚：东京站丸之内口拍红砖车站，黄昏光线最好\n\n**实用提示：**\n\n> 西瓜卡（Suica）直接加到手机钱包里，落地就能用。两日游不建议买地铁通票，单刷更灵活。\n\n住宿建议选上野或浅草附近——机场直达（Skyliner），也正好贴着 Day 1 的动线。",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "用户第一次去东京，美食+摄影，明确说不想太赶。所以每天聚焦一个区域而不是打卡式暴走。Day1 浅草线，Day2 筑地银座线，都是美食和机位密集区。加上实用交通建议。"
+          },
+          {
+            "type": "text",
+            "text": "以\"美食+摄影+不赶\"为原则，每天只排一个主区域：\n\n**Day 1：浅草 + 东京晴空塔**\n\n- 上午：浅草寺雷门（8点前到人少，适合拍照）\n- 中午：浅草吃天妇罗或鳗鱼饭\n- 下午：合羽桥道具街逛逛（厨具控天堂）\n- 傍晚：晴空塔看日落和夜景\n\n**Day 2：筑地 + 银座 + 皇居**\n\n- 早上：筑地场外市场早午餐（玉子烧、海鲜丼）\n- 下午：银座散步 → 皇居东御苑\n- 傍晚：东京站丸之内口拍红砖车站，黄昏光线最好\n\n**实用提示：**\n\n> 西瓜卡（Suica）直接加到手机钱包里，落地就能用。两日游不建议买地铁通票，单刷更灵活。\n\n住宿建议选上野或浅草附近——机场直达（Skyliner），也正好贴着 Day 1 的动线。"
+          }
+        ],
+        "sender": "assistant",
+        "created_at": "2026-08-01T11:33:00Z",
+        "updated_at": "2026-08-01T11:33:00Z",
+        "attachments": [],
+        "files": [],
+        "parent_message_uuid": null
+      }
+    ]
+  }
+]
